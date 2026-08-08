@@ -83,7 +83,8 @@ class Board():
                         if self.board[next_y + row][self.x_pos + column] != 0:
                             can_move_down = False
                             print('down fail')
-        
+
+
         #place block at new fall position and increment the y position
         if can_move_down:
             self.y_pos = next_y
@@ -100,8 +101,10 @@ class Board():
             self.y_pos = 0
             self.new_block = helpers.translator()
             self.mock_array = self.new_block.reshape_random_block()
+            self.x_pos = 4
         self.last_x_pos = self.x_pos
         self.last_block = self.mock_array
+        
 
         
 
