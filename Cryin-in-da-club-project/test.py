@@ -1,6 +1,13 @@
-from jake.helpers import translator
+import jake.helpers as jk
 
-def test_shape():
-    block = translator()
+def test_translator():
+    block = jk.translator()
     info = block.reshape_random_block()
     assert len(info) == 3
+    
+def test_piece_finder():
+    try:
+        numbers = jk.piece_finder()
+        assert len(numbers) == 8
+    except:
+        assert len(numbers) == 9
