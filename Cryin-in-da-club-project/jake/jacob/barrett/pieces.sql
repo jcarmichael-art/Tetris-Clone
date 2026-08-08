@@ -2,7 +2,7 @@ CREATE TABLE pieces (
     id INT,
     name VARCHAR(30),
     color VARCHAR(10),
-    sequence INT(9)
+    sequence VARCHAR(9)
 );
 
 --initial blocks. will expand if a 4 X 4 grid is used
