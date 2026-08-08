@@ -21,7 +21,7 @@ pygame.display.set_caption('Notris')
 #make a clock and delta time?
 clock = pygame.time.Clock()
 fall_timex = 0
-fall_speedx = 40
+fall_speedx = 60
 fall_timey = 0
 fall_speedy = 500
 fast_drop = False

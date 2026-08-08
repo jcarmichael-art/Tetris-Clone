@@ -17,9 +17,13 @@ class Board():
         self.y_pos = 0
         self.x_pos = 0
         self.last_x_pos = self.x_pos
-        self.mock_array = np.array([[0, 2, 0],
-                                    [2, 2, 2],
-                                    [0, 0, 0]])
+        self.new_block = helpers.translator()
+        self.mock_array = self.new_block.reshape_random_block()
+
+
+        #self.mock_array = np.array([[0, 2, 0],
+        #                            [2, 2, 2],
+        #                            [0, 0, 0]])
         self.last_block = self.mock_array
 
     def move_x(self, x_delta):
@@ -94,6 +98,8 @@ class Board():
 
         #update positions
             self.y_pos = 0
+            self.new_block = helpers.translator()
+            self.mock_array = self.new_block.reshape_random_block()
         self.last_x_pos = self.x_pos
         self.last_block = self.mock_array
 

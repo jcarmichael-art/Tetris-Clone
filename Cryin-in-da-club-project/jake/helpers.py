@@ -1,6 +1,31 @@
 import pygame, sys, numpy as np
 
 
+class translator:
+    def __init__(self):
+        self.random_block = piece_finder()
+        
+    def reshape_random_block(self):
+        sequence = str(self.random_block).zfill(9) 
+        digits = [int(d) for d in sequence]
+        block_shape = np.array(digits, dtype=int).reshape(3, 3)
+        return(block_shape)
+
+
+def piece_finder():
+    import sqlite3 
+
+    conn = sqlite3.connect('pieces.db')
+    cursor = conn.cursor()
+
+    # our mighty block is choses
+    cursor.execute("SELECT sequence FROM pieces ORDER BY random() LIMIT 1")
+    random_block = cursor.fetchone()
+    conn.close()
+    new_block = random_block[0]
+
+    return new_block
+
 def create_colors():
     '''Create all possible block colors for updating the monitor correctly'''
     black = (0, 0, 0)
