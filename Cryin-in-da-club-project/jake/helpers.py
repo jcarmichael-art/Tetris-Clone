@@ -1,0 +1,72 @@
+import pygame, sys, numpy as np
+
+
+def create_colors():
+    '''Create all possible block colors for updating the monitor correctly'''
+    black = (0, 0, 0)
+    bright_blue = (20, 163, 199)
+    crimson = (220, 20, 60)
+    deep_violet = (57, 12, 140)
+    muted_olive = (125, 114, 71)
+    midnight_blue = (99, 102, 241)
+
+    return black, bright_blue, crimson, deep_violet, muted_olive, midnight_blue
+
+
+
+def clear_last_frame(self):
+    '''clears last block from frame (typically used to prepare the board for moving a piece)'''
+    for row in range(len(self.last_block)):
+        for column in range(len(self.last_block)):
+            if self.last_block[row][column] != 0:
+                self.board[self.y_pos + row][self.last_x_pos + column] = 0
+
+
+
+def redraw_frame(game_board):
+    for row in range(len(game_board.mock_array)):
+        for column in range(len(game_board.mock_array)):
+            if game_board.mock_array[row][column] != 0:
+                game_board.board[game_board.y_pos + row][game_board.last_x_pos + column] = game_board.mock_array[row][column]
+
+
+def rotate(game_board):
+    '''repositions the current blocks array to simulate rotation'''
+    game_board.mock_array = np.rot90(game_board.mock_array, k=-1)
+
+
+
+def fall_tick(game_board):
+    '''makes block fall downwards and pushes any side movement that is required'''
+    for row in range(len(game_board.mock_array)):
+        for column in range(len(game_board.mock_array)):
+            if game_board.mock_array[row][column] != 0:
+                game_board.board[game_board.y_pos + row][game_board.x_pos + column] = game_board.mock_array[row][column]
+
+
+
+def screen_update(game_board, monitor):
+    '''update board on screen'''
+    for i in range(game_board.width):
+        game_board.board[game_board.height - 1][i] = 5
+        game_board.board[game_board.height - 2][i] = 5
+        game_board.board[game_board.height - 3][i] = 5
+    for row in range(game_board.height):
+        for column in range(game_board.width):
+
+            if row <= -1:
+                pass
+            else:
+                box = pygame.Rect(column * game_board.box_size + 1, row * game_board.box_size + 1,
+                                game_board.box_size - 2, game_board.box_size - 2)
+                
+                x_y_coord = game_board.board[row][column]    
+                pygame.draw.rect(monitor, game_board.colors[x_y_coord], box)
+
+
+def print_board(game_board):
+    '''Print the current board state in console (helper funtion for testing)'''
+    for row in range(game_board.height):
+        for column in range(0, game_board.width):
+            print(game_board.board[row][column], end = ' ')
+        print()
