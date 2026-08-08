@@ -18,10 +18,10 @@ VALUES
 (8, 'T Block', 'Red', 020222000),
 (9, 'J Block', 'Blue', 010010110),
 (10, 'J Block', 'Red', 020020220),
-(11, 'Z Block', 'Blue', 001111100),
-(12, 'Z Block', 'Red', 002222200),
-(13, 'S Block', 'Blue', 100111001),
-(14, 'S Block', 'Red', 200222002);
+(11, 'Z Block', 'Blue', 110011000),
+(12, 'Z Block', 'Red', 220022000),
+(13, 'S Block', 'Blue', 011110000),
+(14, 'S Block', 'Red', 022220000);
 
 
 
