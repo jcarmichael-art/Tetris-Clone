@@ -2,6 +2,49 @@ import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
 
+def line_clear(game_board):
+    '''handles line clears'''
+    row_count = 0
+    clear_rows = False
+
+    #check count total conplete rows and update flag if needed
+    for row in range(game_board.height):
+        column_count = 0
+        #loop through board
+        for column in range(game_board.width):
+            if game_board.board[row][column] != 0 and row < game_board.height -1:
+                column_count += 1
+                #clear row if row is full
+                if column_count == game_board.width and row < game_board.height:
+                    for column_ in range(game_board.width):
+                        game_board.board[row][column_] = 0
+            #modify row count
+            if column_count == game_board.width:
+                row_count += 1
+                clear_rows = True
+
+    if clear_rows:
+        #move all lines down based on amount of rows that have been cleared
+        for line in range(row_count):
+            total_rows = game_board.height - 1
+            reverse_board = []
+            updated_board = []
+
+            #reverses board
+            for row in range(game_board.height):
+                reverse_board.insert(0, list(game_board.board[row]))
+
+            #moves lines up
+            for row in range(1, game_board.height):
+                if all(cell == 0 for cell in reverse_board[row]):
+                    for r in range(row, len(reverse_board) - 1):
+                        reverse_board[r] = list(reverse_board[r + 1])
+
+            #undo reverse and update main board
+            for row in range(game_board.height):
+                updated_board.insert(0, reverse_board[row])
+            game_board.board = updated_board
+
 
 class translator:
     '''Converts a string of 9 into a 3x3 nested list to represent Notris block'''
