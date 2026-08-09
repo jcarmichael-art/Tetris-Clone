@@ -105,7 +105,21 @@ def redraw_frame(game_board):
 
 def rotate(game_board):
     '''repositions the current blocks array to simulate rotation'''
-    game_board.mock_array = np.rot90(game_board.mock_array, k=-1)
+    can_rotate = True
+    test_block = np.rot90(game_board.mock_array, k=-1)
+    for row in range(len(test_block)):
+        for column in range(len(test_block)):
+            #remove last frame to test if new position is legal
+            clear_last_frame(game_board)
+            if test_block[row][column] != 0:
+                try:
+                    if game_board.board[game_board.y_pos + row][game_board.x_pos + column] != 0:
+                        can_rotate = False
+                except IndexError:
+                    can_rotate = False
+                    break
+    if can_rotate:
+        game_board.mock_array = test_block
 
 
 
