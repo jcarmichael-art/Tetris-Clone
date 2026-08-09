@@ -1,6 +1,6 @@
 '''game event handler'''
 
-import pygame, sys, numpy as np, helpers
+import pygame, sys, random, numpy as np, helpers
 from board import Board
 
 
@@ -10,14 +10,17 @@ from board import Board
 board_size = (10, 24)
 resolution = (board_size[0] * 30 + 150, board_size[1] * 30)
 
-background_color = (21, 57, 125)
-
+background_color = (0, 0, 0)
+playlist = ['music/track1.wav']
 #make window
 pygame.init()
 monitor = pygame.display.set_mode((resolution))
 monitor.fill(background_color)
 pygame.display.update()
 pygame.display.set_caption('Notris')
+
+#initalize music
+pygame.mixer.init()
 
 #make a clock and delta time?
 clock = pygame.time.Clock()
@@ -56,7 +59,13 @@ while True:
                 game_board.fall()              
 
 
-                
+        if not pygame.mixer.music.get_busy(): #get_busy will return false if no music
+            random_song = random.choice(playlist)
+            try:
+                pygame.mixer.music.load(random_song)
+                pygame.mixer.music.play()
+            except pygame.error as error:
+                print(f'{random_song} could not be loaded ERROR: {error}') #error is just telling error type
 
 
     if event.type == pygame.KEYDOWN:
