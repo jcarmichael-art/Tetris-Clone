@@ -5,7 +5,14 @@ CREATE TABLE pieces (
     sequence VARCHAR(9)
 );
 
+--blocks structured by binary sequence
+--EX: L Block *050*
+--            *050*
+--            *055*
 --initial blocks. will expand if a 4 X 4 grid is used
+--numbers 1-5 determine color
+
+
 INSERT INTO pieces (id, name, color, sequence)
 VALUES
 (1, 'I Block', 'Cyan', 010010010),
