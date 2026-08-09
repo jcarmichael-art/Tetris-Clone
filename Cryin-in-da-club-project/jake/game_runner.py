@@ -8,8 +8,8 @@ from board import Board
 #game settings
 #possible feature: custom mode where you can have a custom sized game board
 #score points based on row length and row count to reward playing on bigger custom boards
-board_size = (10, 24)
-resolution = (board_size[0] * 30 + 150, board_size[1] * 30)
+board_size = (10 + 2, 24)
+resolution = ((board_size[0] - 2) * 30 + 150, board_size[1] * 30)
 background_color = (0, 0, 0)
 
 

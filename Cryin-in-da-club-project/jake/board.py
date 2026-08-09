@@ -15,7 +15,7 @@ class Board():
         self.box_size = (resolution[0] - 150) / (self.width)
         self.board = [[0 for _ in range(0, self.width)] for _ in range(0, self.height)]
         self.y_pos = 0
-        self.x_pos = 0
+        self.x_pos = int(self.width / 2)
         self.last_x_pos = self.x_pos
         self.new_block = helpers.translator()
         self.mock_array = self.new_block.reshape_random_block()

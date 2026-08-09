@@ -143,9 +143,14 @@ def screen_update(game_board, monitor):
         #game_board.board[game_board.height - 3][i] = 5
     for row in range(game_board.height):
         for column in range(game_board.width):
+            if column == 0 or column == game_board.width - 1:
+                print('wall')
+                game_board.board[row][column] = 8
 
             if row <= -1:
                 pass
+
+                
             else:
                 box = pygame.Rect(column * game_board.box_size + 1, row * game_board.box_size + 1,
                                 game_board.box_size - 2, game_board.box_size - 2)
