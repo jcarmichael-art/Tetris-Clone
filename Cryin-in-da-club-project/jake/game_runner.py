@@ -1,6 +1,7 @@
 '''game event handler'''
 
 import pygame, sys, random, numpy as np, helpers
+from pathlib import Path
 from board import Board
 
 
@@ -9,9 +10,9 @@ from board import Board
 #score points based on row length and row count to reward playing on bigger custom boards
 board_size = (10, 24)
 resolution = (board_size[0] * 30 + 150, board_size[1] * 30)
-
 background_color = (0, 0, 0)
-playlist = ['music/track1.wav']
+
+
 #make window
 pygame.init()
 monitor = pygame.display.set_mode((resolution))
@@ -21,6 +22,7 @@ pygame.display.set_caption('Notris')
 
 #initalize music
 pygame.mixer.init()
+playlist = ['track1.wav']
 
 #make a clock and delta time?
 clock = pygame.time.Clock()
@@ -60,7 +62,12 @@ while True:
 
 
         if not pygame.mixer.music.get_busy(): #get_busy will return false if no music
-            random_song = random.choice(playlist)
+            random_track = random in range(0, len(playlist))
+            script_path = Path(__file__).resolve().parent
+            track_path = script_path / 'music' / playlist[random_track]
+            print(track_path)
+
+            random_song = track_path
             try:
                 pygame.mixer.music.load(random_song)
                 pygame.mixer.music.play()
