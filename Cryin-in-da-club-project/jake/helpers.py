@@ -1,7 +1,10 @@
-import pygame, sys, numpy as np
+import pygame, sys, sqlite3, numpy as np
+from pathlib import Path
+
 
 
 class translator:
+    '''Converts a string of 9 into a 3x3 nested list to represent Notris block'''
     def __init__(self):
         self.random_block = piece_finder()
         
@@ -13,9 +16,11 @@ class translator:
 
 
 def piece_finder():
-    import sqlite3 
-
-    conn = sqlite3.connect('pieces.db')
+    '''finds single random "sequence" string from the pieces table in the pieces database that represents a notris block in a 3x3 grid'''
+    script_dir = Path(__file__).resolve().parent
+    database_path = script_dir / 'pieces.db'
+    
+    conn = sqlite3.connect(database_path)
     cursor = conn.cursor()
 
     # our mighty block is choses
