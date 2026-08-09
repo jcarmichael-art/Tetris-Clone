@@ -77,13 +77,16 @@ def piece_finder():
 def create_colors():
     '''Create all possible block colors for updating the monitor correctly'''
     black = (0, 0, 0)
-    bright_blue = (20, 163, 199)
-    crimson = (220, 20, 60)
-    deep_violet = (57, 12, 140)
-    muted_olive = (125, 114, 71)
-    midnight_blue = (99, 102, 241)
+    cyan = (0, 240, 240)
+    blue = 0, 0, 240
+    orange = (221, 164, 34)
+    yellow = (241, 239, 47)
+    green = (138, 234, 40)
+    purple = (136, 44, 237)
+    red = (207, 54, 22)
+    bottom = (47,79,79)
 
-    return black, bright_blue, crimson, deep_violet, muted_olive, midnight_blue
+    return black, cyan, blue, orange, yellow, green, purple, red, bottom
 
 
 
@@ -135,7 +138,7 @@ def fall_tick(game_board):
 def screen_update(game_board, monitor):
     '''update board on screen'''
     for i in range(game_board.width):
-        game_board.board[game_board.height - 1][i] = 5
+        game_board.board[game_board.height - 1][i] = 8
         #game_board.board[game_board.height - 2][i] = 5
         #game_board.board[game_board.height - 3][i] = 5
     for row in range(game_board.height):
