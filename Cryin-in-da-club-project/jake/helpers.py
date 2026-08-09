@@ -79,8 +79,8 @@ def screen_update(game_board, monitor):
     '''update board on screen'''
     for i in range(game_board.width):
         game_board.board[game_board.height - 1][i] = 5
-        game_board.board[game_board.height - 2][i] = 5
-        game_board.board[game_board.height - 3][i] = 5
+        #game_board.board[game_board.height - 2][i] = 5
+        #game_board.board[game_board.height - 3][i] = 5
     for row in range(game_board.height):
         for column in range(game_board.width):
 

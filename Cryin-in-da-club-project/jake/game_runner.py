@@ -7,8 +7,9 @@ from board import Board
 #game settings
 #possible feature: custom mode where you can have a custom sized game board
 #score points based on row length and row count to reward playing on bigger custom boards
-resolution = (300, 780)
-board_size = (10, 26)
+board_size = (100, 24)
+resolution = (board_size[0] * 30, board_size[1] * 30)
+
 background_color = (21, 57, 125)
 
 #make window
@@ -56,6 +57,7 @@ while True:
 
 
                 
+
 
     if event.type == pygame.KEYDOWN:
         if event.key == pygame.K_DOWN:
