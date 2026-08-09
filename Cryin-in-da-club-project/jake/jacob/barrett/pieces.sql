@@ -8,20 +8,13 @@ CREATE TABLE pieces (
 --initial blocks. will expand if a 4 X 4 grid is used
 INSERT INTO pieces (id, name, color, sequence)
 VALUES
-(1, 'Line Block', 'Blue', 010010010),
-(2, 'Line Block', 'Red', 020020020),
-(3, 'Square Block', 'Blue', 110110000),
-(4, 'Square Block', 'Red', 220220000),
-(5, 'L Block', 'Blue', 010010011),
-(6, 'L Block', 'Red', 020020022),
-(7, 'T Block', 'Blue', 010111000),
-(8, 'T Block', 'Red', 020222000),
-(9, 'J Block', 'Blue', 010010110),
-(10, 'J Block', 'Red', 020020220),
-(11, 'Z Block', 'Blue', 110011000),
-(12, 'Z Block', 'Red', 220022000),
-(13, 'S Block', 'Blue', 011110000),
-(14, 'S Block', 'Red', 022220000);
+(1, 'Line Block', 'Bright Blue', 010010010),
+(2, 'Square Block', 'Deep Violet', 330330000),
+(3, 'L Block', 'Midnight Blue', 050050055),
+(4, 'T Block', 'Midnight Blue', 050555000),
+(5, 'J Block', 'Crimson', 220022000),
+(6, 'Z Block', 'Crimson', 220022000),
+(7, 'S Block', 'Muted Olive', 044440000);
 
 
 
