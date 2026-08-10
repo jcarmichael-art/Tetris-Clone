@@ -2,11 +2,11 @@ import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
 def draw_score(game_board, font, monitor):
-    box = pygame.Rect(game_board.width * 30, 0, 250, game_board.height * 30)
+    box = pygame.Rect(game_board.width * 30, 0, 250, game_board.height * 30 / 2 + 50)
     pygame.draw.rect(monitor, game_board.colors[0], box)
 
     img = font.render(str(game_board.score), True, game_board.colors[8])
-    monitor.blit(img, (game_board.width * 30 + 50, (game_board.height * 30) / 2))
+    monitor.blit(img, (game_board.width * 30 + 85, (game_board.height * 30) / 2))
 
 def line_clear(game_board):
     '''handles line clears'''

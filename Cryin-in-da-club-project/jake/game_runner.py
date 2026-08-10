@@ -8,7 +8,9 @@ from board import Board
 #game settings
 #possible feature: custom mode where you can have a custom sized game board
 #score points based on row length and row count to reward playing on bigger custom boards
-board_size = (10 + 2, 24)
+width = 10
+height = 20
+board_size = (width + 2, height + 4)
 resolution = ((board_size[0] - 2) * 30 + 250, board_size[1] * 30)
 background_color = (0, 0, 0)
 
@@ -38,11 +40,15 @@ fast_drop = False
 side_right = False
 side_left = False
 
-#font for messages
-font = pygame.font.SysFont('Impact', 30)
-
 #build game board and test print
 game_board = Board(board_size)
+
+#font for messages
+font = pygame.font.SysFont('Impact', 30)
+font2 = pygame.font.SysFont('Calibri', 30)
+img = font2.render(str(' ← Move Left\n → Move Right\n ↑ Rotate\n ↓ Hard Drop'), True, game_board.colors[8])
+monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))
+
 
 
 
