@@ -9,7 +9,7 @@ from board import Board
 #possible feature: custom mode where you can have a custom sized game board
 #score points based on row length and row count to reward playing on bigger custom boards
 board_size = (10 + 2, 24)
-resolution = ((board_size[0] - 2) * 30 + 150, board_size[1] * 30)
+resolution = ((board_size[0] - 2) * 30 + 250, board_size[1] * 30)
 background_color = (0, 0, 0)
 
 
@@ -24,16 +24,25 @@ pygame.display.set_caption('Notris')
 pygame.mixer.init()
 playlist = ['track1.wav']
 
-#make a clock and delta time?
+#make a clock to keep game time consistent?
 clock = pygame.time.Clock()
 fall_timex = 0
-fall_speedx = 60
+fall_speedx = 40
 fall_timey = 0
 fall_speedy = 500
+time_since_press = 0
+first_press = 150
+
+#input booleans
 fast_drop = False
+side_right = False
+side_left = False
+
+#font for messages
+font = pygame.font.SysFont('Impact', 30)
 
 #build game board and test print
-game_board = Board(resolution, board_size)
+game_board = Board(board_size)
 
 
 
@@ -44,6 +53,7 @@ while True:
     
     fall_timex += clock.get_rawtime()
     fall_timey += clock.get_rawtime()
+    time_since_press += clock.get_rawtime()
     clock.tick()
 
     for event in pygame.event.get():
@@ -54,19 +64,18 @@ while True:
             sys.exit()
 
 
-    #rotate
+        #rotate
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP:
                 helpers.rotate(game_board) 
                 game_board.fall()              
 
-
+        #play music
         if not pygame.mixer.music.get_busy(): #get_busy will return false if no music
             random_track = random in range(0, len(playlist))
             script_path = Path(__file__).resolve().parent
             track_path = script_path / 'music' / playlist[random_track]
             print(track_path)
-
             random_song = track_path
             try:
                 pygame.mixer.music.load(random_song)
@@ -75,26 +84,49 @@ while True:
                 print(f'{random_song} could not be loaded ERROR: {error}') #error is just telling error type
 
 
-    if event.type == pygame.KEYDOWN:
-        if event.key == pygame.K_DOWN:
-            fast_drop = True
-    if event.type == pygame.KEYUP:
-        if event.key == pygame.K_DOWN:
-            fast_drop = False
-
-
-    if fall_timex >= fall_speedx:
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_RIGHT:
+            if event.key == pygame.K_DOWN:
+                fast_drop = True
+            elif event.key == pygame.K_RIGHT:
+                side_right = True
                 x_delta = 1
-                game_board.move_x(x_delta)  
+                game_board.move_x(x_delta)
+                helpers.screen_update(game_board, monitor)
+                pygame.display.update()
+                time_since_press = 0
 
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
+
+            elif event.key == pygame.K_LEFT:
+                side_left = True
                 x_delta = -1
-                game_board.move_x(x_delta)  
-        fall_timex = 0
+                game_board.move_x(x_delta)
+                helpers.screen_update(game_board, monitor)
+                pygame.display.update()
+                time_since_press = 0
 
+
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_DOWN:
+                fast_drop = False
+            elif event.key == pygame.K_RIGHT:
+                side_right = False
+            elif event.key == pygame.K_LEFT:
+                side_left = False
+
+
+    if side_right == True and fall_timex >= fall_speedx and time_since_press >= first_press:
+        fall_timex = 0
+        #fall_timey = 0
+        x_delta = 1
+        game_board.move_x(x_delta)
+        helpers.screen_update(game_board, monitor)
+        pygame.display.update()
+
+    if side_left == True and fall_timex >= fall_speedx and time_since_press >= first_press:
+        fall_timex = 0
+        #fall_timey = 0
+        x_delta = -1
+        game_board.move_x(x_delta)
         helpers.screen_update(game_board, monitor)
         pygame.display.update()
 
@@ -110,6 +142,7 @@ while True:
 
 
     
+    
     #hard drop
     if fast_drop == True and fall_timey >= 50:
         fall_timey = 0
@@ -118,8 +151,8 @@ while True:
         helpers.screen_update(game_board, monitor)
         pygame.display.update()
         
-
-
+    helpers.draw_score(game_board, font, monitor)
+    helpers.redraw_frame(game_board)
     helpers.screen_update(game_board, monitor)
     pygame.display.update()
 

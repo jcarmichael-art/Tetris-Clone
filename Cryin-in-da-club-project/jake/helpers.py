@@ -1,9 +1,16 @@
 import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
+def draw_score(game_board, font, monitor):
+    box = pygame.Rect(game_board.width * 30, 0, 250, game_board.height * 30)
+    pygame.draw.rect(monitor, game_board.colors[0], box)
+
+    img = font.render(str(game_board.score), True, game_board.colors[8])
+    monitor.blit(img, (game_board.width * 30 + 50, (game_board.height * 30) / 2))
 
 def line_clear(game_board):
     '''handles line clears'''
+    score = 0
     row_count = 0
     clear_rows = False
 
@@ -26,6 +33,7 @@ def line_clear(game_board):
     if clear_rows:
         #move all lines down based on amount of rows that have been cleared
         for line in range(row_count):
+            score += 100 * (row_count * 1.25)
             total_rows = game_board.height - 1
             reverse_board = []
             updated_board = []
@@ -44,6 +52,8 @@ def line_clear(game_board):
             for row in range(game_board.height):
                 updated_board.insert(0, reverse_board[row])
             game_board.board = updated_board
+         
+    game_board.score =  min(game_board.score + score, 999999)
 
 
 class translator:
@@ -127,7 +137,7 @@ def rotate(game_board):
 
 
 def fall_tick(game_board):
-    '''makes block fall downwards and pushes any side movement that is required'''
+    '''applys block movement'''
     for row in range(len(game_board.mock_array)):
         for column in range(len(game_board.mock_array)):
             if game_board.mock_array[row][column] != 0:
@@ -157,6 +167,10 @@ def screen_update(game_board, monitor):
                 
                 x_y_coord = game_board.board[row][column]    
                 pygame.draw.rect(monitor, game_board.colors[x_y_coord], box)
+
+
+def score_board(game_board):
+    pass
 
 
 def print_board(game_board):

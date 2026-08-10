@@ -5,14 +5,15 @@ import pygame, sys, numpy as np, helpers
 
 class Board():
     '''All board operations happen here (not to be confused with event handling. That happens in game_runner.py)'''
-    def __init__(self, resolution, board_size):
+    def __init__(self, board_size):
         self.is_alive = True
+        self.score = 0
         #customize board dimensions and cell sized based on resolution and requested board size
         self.width = board_size[0]
         self.height = board_size[1]
         #all possible block colors
         self.colors = helpers.create_colors()
-        self.box_size = (resolution[0] - 150) / (self.width)
+        self.box_size = 30
         self.board = [[0 for _ in range(0, self.width)] for _ in range(0, self.height)]
         self.y_pos = 0
         self.x_pos = int(self.width / 2)
@@ -48,8 +49,10 @@ class Board():
                 for column in range(len(block)):
                     if block[row][column] != 0 and x_target - column < 6 and x_target + column > 0:
                         self.x_pos = x_target
-                        helpers.fall_tick(self)
                         self.last_x_pos = self.x_pos
+                        
+                        helpers.fall_tick(self)
+
 
         helpers.redraw_frame(self)
 
