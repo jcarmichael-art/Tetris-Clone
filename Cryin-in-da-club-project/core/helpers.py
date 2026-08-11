@@ -181,3 +181,22 @@ def print_board(game_board):
         for column in range(0, game_board.width):
             print(game_board.board[row][column], end = ' ')
         print()
+
+
+def add_score(name, score):
+    conn = sqlite3.connect('pieces.db')
+    cursor = conn.cursor()
+    cursor.execute('INSERT INTO scores (name, score) VALUES (?, ?)', (name, score))
+    conn.commit()
+    conn.close
+
+
+def pull_scores():
+    #connect to database
+    conn = sqlite3.connect('pieces.db')
+    cursor = conn.cursor()
+    #query
+    cursor.execute('SELECT name, score FROM scores ORDER BY score DESC LIMIT 1')
+    scores = cursor.fetchone()
+    
+    return(scores)
