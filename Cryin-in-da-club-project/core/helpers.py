@@ -14,29 +14,23 @@ def draw_score(game_board, font, monitor):
 
 def line_clear(game_board):
     '''handles line clears'''
+    #set vaiables
     score = 0
     row_count = 0
     clear_rows = False
 
     #count total complete rows and update flag if needed
     for row in range(game_board.height):
-        column_count = 0
-        #loop through board
-        for column in range(game_board.width):
-            if game_board.board[0][column] != 0:
-                game_board.is_alive = False
-            if game_board.board[row][column] != 0 and row < game_board.height -1:
-                column_count += 1
-                #clear row if row is full
-                if column_count == game_board.width and row < game_board.height:
-                    for column_ in range(game_board.width):
-                        game_board.board[row][column_] = 0
-            #modify row count
-            if column_count == game_board.width:
-                row_count += 1
-                clear_rows = True
+        if not all(cell == 0 for cell in game_board.board[row]) and row == 0:
+            game_board.is_alive = False
+
+        if all(cell != 0 for cell in game_board.board[row]):
+            game_board.board[row] = [0 for column in range(len(game_board.board[row])) if column != 0 or column != game_board.width - 1]
+            row_count += 1
+            clear_rows = True
 
     if clear_rows:
+        print('tete')
         #move all lines down based on amount of rows that have been cleared
         for line in range(row_count):
             score += 100 * (row_count * 1.25)
@@ -159,7 +153,6 @@ def screen_update(game_board, monitor):
     for row in range(game_board.height):
         for column in range(game_board.width):
             if column == 0 and row != 0 or column == game_board.width - 1 and row != 0:
-                print('wall')
                 game_board.board[row][column] = 8
 
             if row <= -1:
