@@ -14,11 +14,13 @@ def line_clear(game_board):
     row_count = 0
     clear_rows = False
 
-    #check count total conplete rows and update flag if needed
+    #count total complete rows and update flag if needed
     for row in range(game_board.height):
         column_count = 0
         #loop through board
         for column in range(game_board.width):
+            if game_board.board[0][column] != 0:
+                game_board.is_alive = False
             if game_board.board[row][column] != 0 and row < game_board.height -1:
                 column_count += 1
                 #clear row if row is full
@@ -149,11 +151,9 @@ def screen_update(game_board, monitor):
     '''update board on screen'''
     for i in range(game_board.width):
         game_board.board[game_board.height - 1][i] = 8
-        #game_board.board[game_board.height - 2][i] = 5
-        #game_board.board[game_board.height - 3][i] = 5
     for row in range(game_board.height):
         for column in range(game_board.width):
-            if column == 0 or column == game_board.width - 1:
+            if column == 0 and row != 0 or column == game_board.width - 1 and row != 0:
                 print('wall')
                 game_board.board[row][column] = 8
 

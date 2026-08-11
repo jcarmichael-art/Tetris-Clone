@@ -50,12 +50,12 @@ font2 = pygame.font.SysFont('Calibri', 30)
 font3 = pygame.font.SysFont('Impact', 50)
 img = font2.render(str(' ← Move Left\n → Move Right\n ↑ Rotate\n ↓ Hard Drop'), True, game_board.colors[8])
 img2 = font3.render(str('Press Any Button To Start'), True, game_board.colors[8])
+img3 = font3.render(str('Game Over\n\n    Again?'), True, game_board.colors[8])
 
 
 while True:
     #pregame screen
     while not game_board.is_alive:
-        clock.tick()
         monitor.blit(img2, (game_board.width * 30 / 2 - 160, game_board.height * 30 / 2 - 20 ))
         for event in pygame.event.get():
             
@@ -164,9 +164,6 @@ while True:
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
 
-
-        
-        
         #hard drop
         if fast_drop == True and fall_timey >= 50:
             fall_timey = 0
@@ -174,14 +171,34 @@ while True:
             game_board.fall()
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
+
         monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))    
         helpers.draw_score(game_board, font, monitor)
         helpers.redraw_frame(game_board)
         helpers.screen_update(game_board, monitor)
         pygame.display.update()
 
-        while not game_board.is_alive:
-            pass
+    monitor.fill(background_color)
+    pygame.display.update() 
+
+    while not game_board.is_alive:
+        pygame.mixer.music.stop()
+
+        monitor.blit(img3, (game_board.width * 30 / 2 - 10, game_board.height * 30 / 2 - 20 ))
+
+        for event in pygame.event.get():
+        
+            #exits game window and python script on window close
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            if event.type == pygame.KEYDOWN:
+                monitor.fill(background_color)
+                game_board = Board(board_size)
+                game_board.is_alive = True
+
+        pygame.display.update() 
+
         
 
                
