@@ -94,6 +94,7 @@ while True:
             #rotate
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
+                    fall_timey = 0
                     helpers.rotate(game_board) 
                     game_board.fall()       
                     helpers.screen_update(game_board, monitor)
@@ -158,10 +159,9 @@ while True:
 
         #fall tick based on time
         if fall_timey >= fall_speedy:
-            fall_time = 0
+            fall_timey = 0
             helpers.clear_last_frame(game_board)
-            game_board.fall()
-            fall_timey = 0    
+            game_board.fall()  
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
             helpers.draw_score(game_board, font, monitor)
