@@ -30,12 +30,12 @@ class Board():
         self.last_x_pos = self.x_pos
 
         if x_delta != 0:
-            for row in range(len(block)):
-                for row in range(len(self.mock_array)):
-                    for column in range(len(self.mock_array[0])):
-                        if block[row][column] != 0:
-                            if x_target + column >= len(self.board[0]) or x_target + column < 0 or self.board[self.y_pos + row][x_target + column] != 0:
-                                can_move_side = False
+            #for row in range(len(block)):
+            for row in range(len(self.mock_array)):
+                for column in range(len(self.mock_array[0])):
+                    if block[row][column] != 0:
+                        if x_target + column >= len(self.board[0]) or x_target + column < 0 or self.board[self.y_pos + row][x_target + column] != 0:
+                            can_move_side = False
 
             #update x position with x delta if side movement is possible
             if can_move_side:
