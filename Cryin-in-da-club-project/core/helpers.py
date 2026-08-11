@@ -1,6 +1,7 @@
 import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
+
 def draw_score(game_board, font, monitor):
     '''draws the latest score onto the screen'''
 
@@ -11,6 +12,7 @@ def draw_score(game_board, font, monitor):
     #this math keeps positioning consistent when game is scaled to a larger board    
     img = font.render(str(game_board.score), True, game_board.colors[8])
     monitor.blit(img, (game_board.width * 30 + 85, (game_board.height * 30) / 2))
+
 
 def line_clear(game_board):
     '''handles line clears'''
@@ -72,19 +74,22 @@ class translator:
 
 def piece_finder():
     '''finds single random "sequence" string from the pieces table in the pieces database that represents a notris block in a 3x3 grid'''
+    #build path
     script_dir = Path(__file__).resolve().parent
     database_path = script_dir / 'pieces.db'
-    
+
+    #connect databse
     conn = sqlite3.connect(database_path)
     cursor = conn.cursor()
 
-    # our mighty block is choses
+    # our mighty block is chosen
     cursor.execute("SELECT sequence FROM pieces ORDER BY random() LIMIT 1")
     random_block = cursor.fetchone()
     conn.close()
     new_block = random_block[0]
 
     return new_block
+
 
 def create_colors():
     '''Create all possible block colors for updating the monitor correctly'''
@@ -101,14 +106,12 @@ def create_colors():
     return black, cyan, blue, orange, yellow, green, purple, red, bottom
 
 
-
 def clear_last_frame(self):
     '''clears last block from frame (typically used to prepare the board for moving a piece)'''
     for row in range(len(self.last_block)):
         for column in range(len(self.last_block)):
             if self.last_block[row][column] != 0:
                 self.board[self.y_pos + row][self.last_x_pos + column] = 0
-
 
 
 def redraw_frame(game_board):
@@ -121,19 +124,22 @@ def redraw_frame(game_board):
 
 def rotate(game_board):
     '''repositions the current blocks array to simulate rotation'''
+    clear_last_frame(game_board)    
+
+    #build a test block and see if it is valid before modifying the actual board
     can_rotate = True
     test_block = np.rot90(game_board.mock_array, k=-1)
+
     for row in range(len(test_block)):
         for column in range(len(test_block)):
-            #remove last frame to test if new position is legal
-            clear_last_frame(game_board)
             if test_block[row][column] != 0:
                 try:
                     if game_board.board[game_board.y_pos + row][game_board.x_pos + column] != 0:
                         can_rotate = False
+                        return
                 except IndexError:
                     can_rotate = False
-                    break
+                    return
     if can_rotate:
         game_board.mock_array = test_block
 
@@ -150,23 +156,19 @@ def draw_frame(game_board):
 
 def screen_update(game_board, monitor):
     '''update board on screen'''
+    #build bottom row
     for i in range(game_board.width):
         game_board.board[game_board.height - 1][i] = 8
+
+    #iterate through board to modify screen
     for row in range(game_board.height):
         for column in range(game_board.width):
             if column == 0 and row != 0 or column == game_board.width - 1 and row != 0:
                 game_board.board[row][column] = 8
-
-            if row <= -1:
-                pass
-
-                
-            else:
-                box = pygame.Rect(column * game_board.box_size + 1, row * game_board.box_size + 1,
-                                game_board.box_size - 2, game_board.box_size - 2)
-                
-                x_y_coord = game_board.board[row][column]    
-                pygame.draw.rect(monitor, game_board.colors[x_y_coord], box)
+  
+            box = pygame.Rect(column * game_board.box_size + 1, row * game_board.box_size + 1, game_board.box_size - 2, game_board.box_size - 2)
+            x_y_coord = game_board.board[row][column]    
+            pygame.draw.rect(monitor, game_board.colors[x_y_coord], box)
 
 
 def score_board(game_board):
