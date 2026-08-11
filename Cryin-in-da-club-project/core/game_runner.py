@@ -68,9 +68,11 @@ while True:
             if event.type == pygame.KEYDOWN:
                 game_board.is_alive = True
                 monitor.fill(background_color)
-
         pygame.display.update()
 
+    monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))  
+    helpers.draw_score(game_board, font, monitor)
+    
     #actual game loop
     while game_board.is_alive:
 
@@ -162,6 +164,7 @@ while True:
             fall_timey = 0    
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
+            helpers.draw_score(game_board, font, monitor)
 
         #hard drop
         if fast_drop == True and fall_timey >= 50:
@@ -180,8 +183,8 @@ while True:
                 pygame.mixer.Sound(line_clear).play()
 
         
-        monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))    
-        #helpers.draw_score(game_board, font, monitor)
+          
+        
         #helpers.redraw_frame(game_board)
         #helpers.screen_update(game_board, monitor)
         #pygame.display.update()

@@ -7,7 +7,7 @@ class Board():
     '''All board operations happen here (not to be confused with event handling. That happens in game_runner.py)'''
     def __init__(self, board_size):
         self.is_alive = False
-        self.score = 0
+        self.score = 0.0
         #customize board dimensions and cell sized based on resolution and requested board size
         self.width = board_size[0]
         self.height = board_size[1]
