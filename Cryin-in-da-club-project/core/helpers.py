@@ -26,7 +26,7 @@ def line_clear(game_board):
         if not all(cell == 0 for cell in game_board.board[row]) and row == 0:
             game_board.is_alive = False
 
-        if all(cell != 0 for cell in game_board.board[row]):
+        if all(cell != 0 for cell in game_board.board[row]) and row != game_board.height - 1:
             #clears row
             game_board.board[row] = [0 for column in range(len(game_board.board[row])) if column != 0 or column != game_board.width - 1]
             row_count += 1
