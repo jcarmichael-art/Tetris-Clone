@@ -1,9 +1,5 @@
 import pygame,random,sys,json,sqlite3
-import  board as board
-import helpers as helpers
 from pathlib import Path
-
-
 
 
 width, height = 600, 600
@@ -13,8 +9,6 @@ full_canvas = pygame.Rect(0, 0, width, height)
 rows, cols = 8, 8
 cell_width = width // cols
 cell_height = height // rows
-
-
 
 
 pygame.init()
@@ -27,6 +21,7 @@ pygame.display.set_caption('custom block maker name') #not name just placeholder
 
 pygame.mixer.init()
 playlist = ['track1.wav']
+
 
 
 def save_shape_db(grid,name= 'custom_shape'):
@@ -62,10 +57,8 @@ def save_block(window, full_canvas):
     for y in range(full_canvas.height):
         row = []
         for x in range(full_canvas.width):
-        # Get color at absolute screen coordinate (rect.x + x, rect.y + y)\
             for x in range(full_canvas.height):
                 color = window.get_at((full_canvas.x + x, full_canvas.y + y))
-                # Compare RGB values (ignoring alpha if present)
                 if color[:3] == board_color:
                     row.append(1)
                 else:
@@ -75,7 +68,7 @@ def save_block(window, full_canvas):
 
 
 
-
+'''game runner'''
 def run_shape_maker(window):
     saved_cell = set()
     running = True
@@ -86,7 +79,7 @@ def run_shape_maker(window):
             if event.type == pygame.QUIT:
                 running = False
 
-            if not pygame.mixer.music.get_busy(): #get_busy will return false if no music
+            if not pygame.mixer.music.get_busy():
                 random_track = random in range(0, len(playlist))
                 script_path = Path(__file__).resolve().parent
                 track_path = script_path / 'music' / playlist[random_track]
