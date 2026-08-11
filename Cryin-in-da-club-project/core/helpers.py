@@ -25,16 +25,18 @@ def line_clear(game_board):
             game_board.is_alive = False
 
         if all(cell != 0 for cell in game_board.board[row]):
+            #clears row
             game_board.board[row] = [0 for column in range(len(game_board.board[row])) if column != 0 or column != game_board.width - 1]
             row_count += 1
             clear_rows = True
 
     if clear_rows:
-        print('tete')
         #move all lines down based on amount of rows that have been cleared
         for line in range(row_count):
+
+            #modify score based on how many lines were cleared
             score += 100 * (row_count * 1.25)
-            total_rows = game_board.height - 1
+
             reverse_board = []
             updated_board = []
 
@@ -45,14 +47,14 @@ def line_clear(game_board):
             #moves lines up
             for row in range(1, game_board.height):
                 if all(cell == 0 for cell in reverse_board[row]):
-                    for r in range(row, len(reverse_board) - 1):
-                        reverse_board[r] = list(reverse_board[r + 1])
+                    for row_ in range(row, len(reverse_board) - 1):
+                        reverse_board[row_] = list(reverse_board[row_ + 1])
 
             #undo reverse and update main board
             for row in range(game_board.height):
                 updated_board.insert(0, reverse_board[row])
             game_board.board = updated_board
-         
+    #max score
     game_board.score =  min(game_board.score + score, 999999)
 
 
