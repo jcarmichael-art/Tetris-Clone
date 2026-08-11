@@ -74,7 +74,7 @@ while True:
     #actual game loop
     while game_board.is_alive:
 
-        
+        current_score = game_board.score
         x_delta = 0
         
         fall_timex += clock.get_rawtime()
@@ -170,6 +170,14 @@ while True:
             game_board.fall()
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
+
+        if game_board.score > current_score:
+            if game_board.score == current_score + 1125:
+                notris = script_path / 'sound_effects/notris.wav'
+                pygame.mixer.Sound(notris).play()
+            else:
+                line_clear = script_path / 'sound_effects/line_clear.wav'
+                pygame.mixer.Sound(line_clear).play()
 
         
         monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))    
