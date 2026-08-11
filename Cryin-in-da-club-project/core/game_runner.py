@@ -22,6 +22,7 @@ monitor.fill(background_color)
 pygame.display.update()
 pygame.display.set_caption('Notris')
 
+
 #initalize music
 pygame.mixer.init()
 playlist = ['track1.wav']
@@ -46,24 +47,31 @@ game_board = Board(board_size)
 #font for messages
 font = pygame.font.SysFont('Impact', 30)
 font2 = pygame.font.SysFont('Calibri', 30)
+font3 = pygame.font.SysFont('Impact', 50)
 img = font2.render(str(' ← Move Left\n → Move Right\n ↑ Rotate\n ↓ Hard Drop'), True, game_board.colors[8])
-monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))
+img2 = font3.render(str('Press Any Button To Start'), True, game_board.colors[8])
+
 
 while True:
-
+    #pregame screen
     while not game_board.is_alive:
+        clock.tick()
+        monitor.blit(img2, (game_board.width * 30 / 2 - 160, game_board.height * 30 / 2 - 20 ))
         for event in pygame.event.get():
             
             #exits game window and python script on window close
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            if event.type == pygame.KEYDOWN:
+                game_board.is_alive = True
+                monitor.fill(background_color)
 
-            
-
+        pygame.display.update()
 
     #actual game loop
     while game_board.is_alive:
+
         #run events 
         x_delta = 0
         
@@ -166,12 +174,15 @@ while True:
             game_board.fall()
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
-            
+        monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))    
         helpers.draw_score(game_board, font, monitor)
         helpers.redraw_frame(game_board)
         helpers.screen_update(game_board, monitor)
         pygame.display.update()
 
+        while not game_board.is_alive:
+            pass
+        
 
                
                     
