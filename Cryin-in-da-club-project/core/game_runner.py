@@ -72,7 +72,7 @@ while True:
 
     monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))  
     helpers.draw_score(game_board, font, monitor)
-    
+
     #actual game loop
     while game_board.is_alive:
 
@@ -173,6 +173,7 @@ while True:
             game_board.fall()
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
+            helpers.draw_score(game_board, font, monitor)
 
         if game_board.score > current_score:
             if game_board.score == current_score + 1125:

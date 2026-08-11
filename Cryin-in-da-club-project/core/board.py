@@ -1,6 +1,5 @@
-'''Board handles all game board related functions. (line_clearing, scoring, is_alive, board_tick)'''
+'''Board is the handler for the notris board, it handles x and y positions and movements and store the notris board itself'''
 import pygame, sys, numpy as np, helpers
-
 
 
 class Board():
@@ -8,10 +7,8 @@ class Board():
     def __init__(self, board_size):
         self.is_alive = False
         self.score = 0.0
-        #customize board dimensions and cell sized based on resolution and requested board size
         self.width = board_size[0]
         self.height = board_size[1]
-        #all possible block colors
         self.colors = helpers.create_colors()
         self.box_size = 30
         self.board = [[0 for _ in range(0, self.width)] for _ in range(0, self.height)]
@@ -20,19 +17,15 @@ class Board():
         self.last_x_pos = self.x_pos
         self.new_block = helpers.translator()
         self.mock_array = self.new_block.reshape_random_block()
-
-
-        #self.mock_array = np.array([[0, 2, 0],
-        #                            [2, 2, 2],
-        #                            [0, 0, 0]])
         self.last_block = self.mock_array
 
     def move_x(self, x_delta):
-        
+        #set variables
         block = self.mock_array
         x_target = self.x_pos + x_delta 
         can_move_side = True
 
+        #clear the last frame so the active block does not interfer with checks
         helpers.clear_last_frame(self)
         self.last_x_pos = self.x_pos
 
@@ -43,72 +36,57 @@ class Board():
                         if block[row][column] != 0:
                             if x_target + column >= len(self.board[0]) or x_target + column < 0 or self.board[self.y_pos + row][x_target + column] != 0:
                                 can_move_side = False
+
             #update x position with x delta if side movement is possible
             if can_move_side:
                 self.x_pos = x_target
                 for column in range(len(block)):
-                    if block[row][column] != 0 and x_target - column < 6 and x_target + column > 0:
+                    if block[row][column] != 0:
                         self.x_pos = x_target
                         self.last_x_pos = self.x_pos
-                        
-                        helpers.fall_tick(self)
-
-
+                        helpers.draw_frame(self)
+            
         helpers.redraw_frame(self)
 
 
     def fall(self):
         '''Handles block falling and user movement'''
-        
+        #set variables
         block = self.mock_array
         next_y = self.y_pos + 1
         can_move_down = True
-        can_move_side = True
 
-        #clear last frame of current piece
+        #clear last frame of current piece and update last position
         helpers.clear_last_frame(self)
         self.last_x_pos = self.x_pos
 
         #find out if the block can move down or not
-        try:
+        for row in range(len(block)):
+            for column in range(len(block)):
+                if block[row][column] != 0:
+                    if self.board[next_y + row][self.x_pos + column] != 0:
+                        can_move_down = False
 
-            for row in range(len(block)):
-                for column in range(len(block)):
-                    if block[row][column] != 0:
-                        if self.board[next_y + row][self.x_pos + column] != 0:
-                            can_move_down = False
-                            #print('down fail')
-        except:
-            self.x_pos = self.x_pos - 1
-            for row in range(len(block)):
-                for column in range(len(block)):
-                    if block[row][column] != 0:
-                        if self.board[next_y + row][self.x_pos + column] != 0:
-                            can_move_down = False
-                            #print('down fail')
-
-        #place block at new fall position and increment the y position
+        #block can fall
         if can_move_down:
             self.y_pos = next_y
-            helpers.fall_tick(self)
-            #print('fall tick')
+            helpers.draw_frame(self)
 
-        #redraw block at last fall position
+        #block can no longer fall
         else:
             helpers.redraw_frame(self)
-
-        #update positions
+            #reset positions
             self.y_pos = 0
+            self.x_pos = int(self.width / 2)
+
+            #aqires a new block from the sql databse
             self.new_block = helpers.translator()
+
+            #convert queried block into a numpy matrix
             self.mock_array = self.new_block.reshape_random_block()
-            self.x_pos = 4
+
+            #check if there are any complete lines
             helpers.line_clear(self)
+
         self.last_x_pos = self.x_pos
         self.last_block = self.mock_array
-
-def main():
-    pass
-
-if __name__ == '__main__':
-    main()
-        

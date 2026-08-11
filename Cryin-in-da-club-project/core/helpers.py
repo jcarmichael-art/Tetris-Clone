@@ -2,9 +2,13 @@ import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
 def draw_score(game_board, font, monitor):
+    '''draws the latest score onto the screen'''
+
+    #draw over existing score with a box
     box = pygame.Rect(game_board.width * 30, 0, 250, game_board.height * 30 / 2 + 50)
     pygame.draw.rect(monitor, game_board.colors[0], box)
 
+    #this math keeps positioning consistent when game is scaled to a larger board    
     img = font.render(str(game_board.score), True, game_board.colors[8])
     monitor.blit(img, (game_board.width * 30 + 85, (game_board.height * 30) / 2))
 
@@ -112,6 +116,7 @@ def clear_last_frame(self):
 
 
 def redraw_frame(game_board):
+    '''redraws the last x position of current block'''
     for row in range(len(game_board.mock_array)):
         for column in range(len(game_board.mock_array)):
             if game_board.mock_array[row][column] != 0:
@@ -138,7 +143,7 @@ def rotate(game_board):
 
 
 
-def fall_tick(game_board):
+def draw_frame(game_board):
     '''applys block movement'''
     for row in range(len(game_board.mock_array)):
         for column in range(len(game_board.mock_array)):
