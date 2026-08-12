@@ -3,6 +3,7 @@ from pathlib import Path
 
 
 def pull_scores():
+    '''pulls the highest score out of the pieces database'''
     #build path
     script_dir = Path(__file__).resolve().parent
     database_path = script_dir / 'pieces.db'
@@ -19,6 +20,7 @@ def pull_scores():
 
 
 def add_score(score):
+    '''add the players score after they lose'''
     #build path
     script_dir = Path(__file__).resolve().parent
     database_path = script_dir / 'pieces.db'
