@@ -44,6 +44,9 @@ side_left = False
 #build game board and test print
 game_board = Board(board_size)
 
+#pull highscore from database
+high_score = helpers.pull_scores()
+
 #font for messages
 font = pygame.font.SysFont('Impact', 30)
 font2 = pygame.font.SysFont('Calibri', 30)
@@ -71,7 +74,8 @@ while True:
         pygame.display.update()
 
     monitor.blit(img, (game_board.width * 30, (game_board.height * 30) - 200))  
-    helpers.draw_score(game_board, font, monitor)
+    helpers.draw_score(game_board, font, monitor, high_score)
+    
 
     #actual game loop
     while game_board.is_alive:
@@ -163,17 +167,17 @@ while True:
             helpers.clear_last_frame(game_board)
             game_board.fall()  
             helpers.screen_update(game_board, monitor)
+            helpers.draw_score(game_board, font, monitor, high_score)
             pygame.display.update()
-            helpers.draw_score(game_board, font, monitor)
 
+            
         #hard drop
         if fast_drop == True and fall_timey >= 50:
             fall_timey = 0
-            x_delta = 0
             game_board.fall()
             helpers.screen_update(game_board, monitor)
             pygame.display.update()
-            helpers.draw_score(game_board, font, monitor)
+            helpers.draw_score(game_board, font, monitor, high_score)
 
         if game_board.score > current_score:
             if game_board.score == current_score + 1125:
@@ -192,8 +196,11 @@ while True:
 
     monitor.fill(background_color)
     pygame.display.update() 
+    helpers.add_score(game_board.score)
+    high_score = helpers.pull_scores()
 
     while not game_board.is_alive:
+        fast_drop = False
         pygame.mixer.music.stop()
 
         monitor.blit(img3, (game_board.width * 30 / 2 - 10, game_board.height * 30 / 2 - 20 ))

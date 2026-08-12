@@ -2,7 +2,35 @@ import pygame, sys, sqlite3, numpy as np
 from pathlib import Path
 
 
-def draw_score(game_board, font, monitor):
+def pull_scores():
+    #build path
+    script_dir = Path(__file__).resolve().parent
+    database_path = script_dir / 'pieces.db'
+
+    #connect to database
+    conn = sqlite3.connect(database_path)
+    cursor = conn.cursor()
+    #query
+    cursor.execute('SELECT score FROM scores ORDER BY score DESC LIMIT 1')
+    scores = cursor.fetchone()
+    score = scores[0]
+    
+    return(score)
+
+
+def add_score(score):
+    #build path
+    script_dir = Path(__file__).resolve().parent
+    database_path = script_dir / 'pieces.db'
+
+    conn = sqlite3.connect(database_path)
+    cursor = conn.cursor()
+    cursor.execute('INSERT INTO scores (score) VALUES (?)', (score,))
+    conn.commit()
+    conn.close
+
+
+def draw_score(game_board, font, monitor, high_score):
     '''draws the latest score onto the screen'''
 
     #draw over existing score with a box
@@ -10,8 +38,8 @@ def draw_score(game_board, font, monitor):
     pygame.draw.rect(monitor, game_board.colors[0], box)
 
     #this math keeps positioning consistent when game is scaled to a larger board    
-    img = font.render(str(game_board.score), True, game_board.colors[8])
-    monitor.blit(img, (game_board.width * 30 + 85, (game_board.height * 30) / 2))
+    img = font.render(str(f'High Score\n{high_score}\n Your Score\n{game_board.score}'), True, game_board.colors[8])
+    monitor.blit(img, (game_board.width * 30 + 30, (game_board.height * 30) / 2 / 2))
 
 
 def line_clear(game_board):
@@ -58,6 +86,7 @@ def line_clear(game_board):
             game_board.board = updated_board
     #max score
     game_board.score =  min(game_board.score + score, 999999)
+
 
 
 class translator:
@@ -182,21 +211,3 @@ def print_board(game_board):
             print(game_board.board[row][column], end = ' ')
         print()
 
-
-def add_score(name, score):
-    conn = sqlite3.connect('pieces.db')
-    cursor = conn.cursor()
-    cursor.execute('INSERT INTO scores (name, score) VALUES (?, ?)', (name, score))
-    conn.commit()
-    conn.close
-
-
-def pull_scores():
-    #connect to database
-    conn = sqlite3.connect('pieces.db')
-    cursor = conn.cursor()
-    #query
-    cursor.execute('SELECT name, score FROM scores ORDER BY score DESC LIMIT 1')
-    scores = cursor.fetchone()
-    
-    return(scores)

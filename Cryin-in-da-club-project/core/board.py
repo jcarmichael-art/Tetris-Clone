@@ -42,7 +42,6 @@ class Board():
                 self.x_pos = x_target
                 for column in range(len(block)):
                     if block[row][column] != 0:
-                        self.x_pos = x_target
                         self.last_x_pos = self.x_pos
                         helpers.draw_frame(self)
             
