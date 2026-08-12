@@ -40,11 +40,11 @@ class Board():
             #update x position with x delta if side movement is possible
             if can_move_side:
                 self.x_pos = x_target
+                self.last_x_pos = self.x_pos
                 for column in range(len(block)):
                     if block[row][column] != 0:
-                        self.last_x_pos = self.x_pos
+                        
                         helpers.draw_frame(self)
-            
         helpers.redraw_frame(self)
 
 

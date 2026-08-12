@@ -202,9 +202,6 @@ def screen_update(game_board, monitor):
             pygame.draw.rect(monitor, game_board.colors[x_y_coord], box)
 
 
-def score_board(game_board):
-    pass
-
 
 def print_board(game_board):
     '''Print the current board state in console (helper funtion for testing)'''
@@ -212,4 +209,3 @@ def print_board(game_board):
         for column in range(0, game_board.width):
             print(game_board.board[row][column], end = ' ')
         print()
-
