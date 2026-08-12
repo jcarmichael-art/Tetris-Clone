@@ -201,6 +201,8 @@ while True:
 
     while not game_board.is_alive:
         fast_drop = False
+        side_left = False
+        side_right = False
         pygame.mixer.music.stop()
 
         monitor.blit(img3, (game_board.width * 30 / 2 - 10, game_board.height * 30 / 2 - 20 ))
